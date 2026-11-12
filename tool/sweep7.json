@@ -1,0 +1,114 @@
+{
+  "e1-pg0": {
+    "ALIGN_POWER": 1.8,
+    "ALIGN_GO": 11,
+    "ALIGN_GE": 0.8,
+    "ALIGN_ENSEMBLE": 1,
+    "ALIGN_PGO": 0
+  },
+  "e1-pg0.05": {
+    "ALIGN_POWER": 1.8,
+    "ALIGN_GO": 11,
+    "ALIGN_GE": 0.8,
+    "ALIGN_ENSEMBLE": 1,
+    "ALIGN_PGO": 0.05
+  },
+  "e1-pg0.1": {
+    "ALIGN_POWER": 1.8,
+    "ALIGN_GO": 11,
+    "ALIGN_GE": 0.8,
+    "ALIGN_ENSEMBLE": 1,
+    "ALIGN_PGO": 0.1
+  },
+  "e2-pg0": {
+    "ALIGN_POWER": 1.8,
+    "ALIGN_GO": 11,
+    "ALIGN_GE": 0.8,
+    "ALIGN_ENSEMBLE": 2,
+    "ALIGN_PGO": 0
+  },
+  "e2-pg0.05": {
+    "ALIGN_POWER": 1.8,
+    "ALIGN_GO": 11,
+    "ALIGN_GE": 0.8,
+    "ALIGN_ENSEMBLE": 2,
+    "ALIGN_PGO": 0.05
+  },
+  "e2-pg0.1": {
+    "ALIGN_POWER": 1.8,
+    "ALIGN_GO": 11,
+    "ALIGN_GE": 0.8,
+    "ALIGN_ENSEMBLE": 2,
+    "ALIGN_PGO": 0.1
+  },
+  "e3-pg0": {
+    "ALIGN_POWER": 1.8,
+    "ALIGN_GO": 11,
+    "ALIGN_GE": 0.8,
+    "ALIGN_ENSEMBLE": 3,
+    "ALIGN_PGO": 0
+  },
+  "e3-pg0.05": {
+    "ALIGN_POWER": 1.8,
+    "ALIGN_GO": 11,
+    "ALIGN_GE": 0.8,
+    "ALIGN_ENSEMBLE": 3,
+    "ALIGN_PGO": 0.05
+  },
+  "e3-pg0.1": {
+    "ALIGN_POWER": 1.8,
+    "ALIGN_GO": 11,
+    "ALIGN_GE": 0.8,
+    "ALIGN_ENSEMBLE": 3,
+    "ALIGN_PGO": 0.1
+  },
+  "e4-pg0": {
+    "ALIGN_POWER": 1.8,
+    "ALIGN_GO": 11,
+    "ALIGN_GE": 0.8,
+    "ALIGN_ENSEMBLE": 4,
+    "ALIGN_PGO": 0
+  },
+  "e4-pg0.05": {
+    "ALIGN_POWER": 1.8,
+    "ALIGN_GO": 11,
+    "ALIGN_GE": 0.8,
+    "ALIGN_ENSEMBLE": 4,
+    "ALIGN_PGO": 0.05
+  },
+  "e4-pg0.1": {
+    "ALIGN_POWER": 1.8,
+    "ALIGN_GO": 11,
+    "ALIGN_GE": 0.8,
+    "ALIGN_ENSEMBLE": 4,
+    "ALIGN_PGO": 0.1
+  },
+  "p1.6-g10": {
+    "ALIGN_POWER": 1.6,
+    "ALIGN_GO": 10,
+    "ALIGN_GE": 0.8,
+    "ALIGN_ENSEMBLE": 1,
+    "ALIGN_PGO": 0.05
+  },
+  "p1.6-g12": {
+    "ALIGN_POWER": 1.6,
+    "ALIGN_GO": 12,
+    "ALIGN_GE": 0.8,
+    "ALIGN_ENSEMBLE": 1,
+    "ALIGN_PGO": 0.05
+  },
+  "p2.0-g10": {
+    "ALIGN_POWER": 2.0,
+    "ALIGN_GO": 10,
+    "ALIGN_GE": 0.8,
+    "ALIGN_ENSEMBLE": 1,
+    "ALIGN_PGO": 0.05
+  },
+  "p2.0-g12": {
+    "ALIGN_POWER": 2.0,
+    "ALIGN_GO": 12,
+    "ALIGN_GE": 0.8,
+    "ALIGN_ENSEMBLE": 1,
+    "ALIGN_PGO": 0.05
+  }
+}

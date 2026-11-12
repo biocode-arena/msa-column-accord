@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="1575" viewBox="0 0 480 1575" font-family="Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Roboto, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, sans-serif" role="img" aria-labelledby="figure-title figure-description">
+<title id="figure-title">How Column Accord works</title>
+<desc id="figure-description">Column Accord, msa: 12 stages of the default run, with code evidence.</desc>
+<rect x="0.5" y="0.5" width="479" height="1574" fill="#ffffff" stroke="#d5dde1" rx="8"/>
+<text x="16" y="29.4" font-size="15" fill="#202c3a" font-weight="600">Column Accord</text>
+<text x="16" y="49.32" font-size="12" fill="#56657a">msa · default run as benchmarked</text>
+<defs><marker id="arrow" markerWidth="7" markerHeight="6" refX="7" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L7,3 L0,6 Z" fill="#56657a"/></marker></defs>
+<rect x="8" y="899" width="464" height="351" fill="#edf2f3" rx="6" data-loop="0"/>
+<rect x="8" y="1270" width="464" height="125" fill="#edf2f3" rx="6" data-loop="1"/>
+<path d="M240,222 V246" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,314 V338" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,427 V451" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,540 V564" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,653 V677" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,766 V790" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,879 V927" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,1016 V1040" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,1129 V1153" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,1242 V1298" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,1387 V1419" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,1487 V1511" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,112 V136" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)" data-first-input="sequences"/>
+<rect x="34" y="905" width="178.803" height="16" fill="#edf2f3"/>
+<path d="M27,910 A6,6 0 1,0 28,915 M27,910 l-4,-1 m4,1 l-1,4" fill="none" stroke="#56657a" stroke-width="1.2"/>
+<text x="36" y="916.96" font-size="11" fill="#56657a">Repeat until one profile remains</text>
+<rect x="34" y="1276" width="192.531" height="16" fill="#edf2f3"/>
+<path d="M27,1281 A6,6 0 1,0 28,1286 M27,1281 l-4,-1 m4,1 l-1,4" fill="none" stroke="#56657a" stroke-width="1.2"/>
+<text x="36" y="1287.96" font-size="11" fill="#56657a">Up to 60 splits, within time budget</text>
+<g data-stage="read">
+<rect x="16" y="136" width="448" height="86" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<text x="28" y="157.04" font-size="14" fill="#202c3a" font-weight="600">Read and encode sequences</text>
+<text x="28" y="177.32" font-size="12" fill="#56657a">Read FASTA headers and residues; strip gap marks and whitespace,</text>
+<text x="28" y="192.32" font-size="12" fill="#56657a">uppercase residues, and encode amino acids.</text>
+<text x="28" y="206.96" font-size="11" fill="#56657a">Drops: whitespace and -~.+#</text>
+</g>
+<g data-stage="schedule">
+<rect x="16" y="246" width="448" height="68" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<text x="28" y="267.04" font-size="14" fill="#202c3a" font-weight="600">Choose sequence pairs</text>
+<text x="28" y="287.32" font-size="12" fill="#56657a">Schedule all pairs; above 8e9 × threads/8 cells with N&gt;8, select pairs</text>
+<text x="28" y="302.32" font-size="12" fill="#56657a">by reduced-alphabet 4-mer overlap.</text>
+</g>
+<g data-stage="anchors">
+<rect x="16" y="338" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
+<text x="28" y="357.96" font-size="11" fill="#56657a" font-weight="600">Alignment algorithm · If grid &gt;100M</text>
+<text x="28" y="380.04" font-size="14" fill="#202c3a" font-weight="600">Anchor long sequence pairs</text>
+<text x="28" y="400.32" font-size="12" fill="#56657a">Chain supported exact 5-mers ≥32 residues apart; limit blocks to</text>
+<text x="28" y="415.32" font-size="12" fill="#56657a">100M cells and set anchor P=0.95.</text>
+</g>
+<g data-stage="posteriors">
+<rect x="16" y="451" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
+<text x="28" y="470.96" font-size="11" fill="#56657a" font-weight="600">Residue scoring · Gap model · If N&gt;1</text>
+<text x="28" y="493.04" font-size="14" fill="#202c3a" font-weight="600">Compute match posteriors</text>
+<text x="28" y="513.32" font-size="12" fill="#56657a">Forward–backward with affine gaps and cheaper ends; average up to</text>
+<text x="28" y="528.32" font-size="12" fill="#56657a">3 models (1 per block); cutoff 0.005.</text>
+</g>
+<g data-stage="similarity">
+<rect x="16" y="564" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
+<text x="28" y="583.96" font-size="11" fill="#56657a" font-weight="600">Pairwise distance · If N&gt;1</text>
+<text x="28" y="606.04" font-size="14" fill="#202c3a" font-weight="600">Score sequence similarity</text>
+<text x="28" y="626.32" font-size="12" fill="#56657a">Maximize posterior mass along an increasing residue-pair chain;</text>
+<text x="28" y="641.32" font-size="12" fill="#56657a">divide by the shorter sequence length.</text>
+</g>
+<g data-stage="weights">
+<rect x="16" y="677" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
+<text x="28" y="696.96" font-size="11" fill="#56657a" font-weight="600">Sequence weighting · If N&gt;2</text>
+<text x="28" y="719.04" font-size="14" fill="#202c3a" font-weight="600">Weight sequences by branches</text>
+<text x="28" y="739.32" font-size="12" fill="#56657a">Share branch increments among leaves; take square roots and</text>
+<text x="28" y="754.32" font-size="12" fill="#56657a">normalize weights to sum to N sequences.</text>
+</g>
+<g data-stage="consistency">
+<rect x="16" y="790" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
+<text x="28" y="809.96" font-size="11" fill="#56657a" font-weight="600">Residue scoring · If budgets allow</text>
+<text x="28" y="832.04" font-size="14" fill="#202c3a" font-weight="600">Propagate match support</text>
+<text x="28" y="852.32" font-size="12" fill="#56657a">Up to 2 weighted matrix-product passes via 32 intermediates; refresh</text>
+<text x="28" y="867.32" font-size="12" fill="#56657a">similarities if pairs were sampled.</text>
+</g>
+<g data-stage="guide">
+<rect x="16" y="927" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
+<text x="28" y="946.96" font-size="11" fill="#56657a" font-weight="600">Guide tree · Assembly strategy · If N&gt;1</text>
+<text x="28" y="969.04" font-size="14" fill="#202c3a" font-weight="600">Merge along the guide tree</text>
+<text x="28" y="989.32" font-size="12" fill="#56657a">UPGMA: merge the most similar profiles; update similarities by cluster</text>
+<text x="28" y="1004.32" font-size="12" fill="#56657a">size, starting from singletons.</text>
+</g>
+<g data-stage="dense">
+<rect x="16" y="1040" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
+<text x="28" y="1059.96" font-size="11" fill="#56657a" font-weight="600">Alignment algorithm · If grid ≤25M</text>
+<text x="28" y="1082.04" font-size="14" fill="#202c3a" font-weight="600">Align profiles by global DP</text>
+<text x="28" y="1102.32" font-size="12" fill="#56657a">Use weighted P^0.75; free ends; gap open 0.05 × sum(wA) ×</text>
+<text x="28" y="1117.32" font-size="12" fill="#56657a">sum(wB), where w are sequence weights; extension 0.</text>
+</g>
+<g data-stage="sparse">
+<rect x="16" y="1153" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
+<text x="28" y="1172.96" font-size="11" fill="#56657a" font-weight="600">If grid &gt;25M</text>
+<text x="28" y="1195.04" font-size="14" fill="#202c3a" font-weight="600">Chain supported columns</text>
+<text x="28" y="1215.32" font-size="12" fill="#56657a">Chain weighted P^0.75 column matches; penalize new diagonals; fill</text>
+<text x="28" y="1230.32" font-size="12" fill="#56657a">unmatched spans with residues and gaps.</text>
+</g>
+<g data-stage="refine">
+<rect x="16" y="1298" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
+<text x="28" y="1317.96" font-size="11" fill="#56657a" font-weight="600">If N&gt;2</text>
+<text x="28" y="1340.04" font-size="14" fill="#202c3a" font-weight="600">Realign sequence splits</text>
+<text x="28" y="1360.32" font-size="12" fill="#56657a">Try tree, single-sequence, then seeded random splits; remove all-gap</text>
+<text x="28" y="1375.32" font-size="12" fill="#56657a">columns and realign the two halves.</text>
+</g>
+<g data-stage="write">
+<rect x="16" y="1419" width="448" height="68" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<text x="28" y="1440.04" font-size="14" fill="#202c3a" font-weight="600">Write the aligned sequences</text>
+<text x="28" y="1460.32" font-size="12" fill="#56657a">Write aligned FASTA in input order, with 80 columns per line; check</text>
+<text x="28" y="1475.32" font-size="12" fill="#56657a">residue order and sequence lengths.</text>
+</g>
+<g data-input="sequences">
+<rect x="16" y="64" width="448" height="48" fill="#edf2f3" rx="6"/>
+<text x="240" y="84.68" font-size="13" fill="#202c3a" font-weight="600" text-anchor="middle">Sequences</text>
+<text x="240" y="101.96" font-size="11" fill="#56657a" text-anchor="middle">FASTA</text>
+</g>
+<g>
+<rect x="16" y="1511" width="448" height="48" fill="none" rx="6" stroke="#202c3a" stroke-width="1.5"/>
+<text x="240" y="1531.68" font-size="13" fill="#202c3a" font-weight="600" text-anchor="middle">Alignment</text>
+<text x="240" y="1548.96" font-size="11" fill="#56657a" text-anchor="middle">aligned FASTA</text>
+</g>
+</svg>

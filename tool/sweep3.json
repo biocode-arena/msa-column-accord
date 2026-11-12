@@ -1,0 +1,194 @@
+{
+  "p1.6-t0.7-e0.4": {
+    "ALIGN_POWER": 1.6,
+    "ALIGN_GO": 12,
+    "ALIGN_GE": 0.4,
+    "ALIGN_TEMP": 0.7
+  },
+  "p1.6-t0.7-e0.8": {
+    "ALIGN_POWER": 1.6,
+    "ALIGN_GO": 12,
+    "ALIGN_GE": 0.8,
+    "ALIGN_TEMP": 0.7
+  },
+  "p1.6-t0.7-e1.2": {
+    "ALIGN_POWER": 1.6,
+    "ALIGN_GO": 12,
+    "ALIGN_GE": 1.2,
+    "ALIGN_TEMP": 0.7
+  },
+  "p1.6-t1.0-e0.4": {
+    "ALIGN_POWER": 1.6,
+    "ALIGN_GO": 12,
+    "ALIGN_GE": 0.4,
+    "ALIGN_TEMP": 1.0
+  },
+  "p1.6-t1.0-e0.8": {
+    "ALIGN_POWER": 1.6,
+    "ALIGN_GO": 12,
+    "ALIGN_GE": 0.8,
+    "ALIGN_TEMP": 1.0
+  },
+  "p1.6-t1.0-e1.2": {
+    "ALIGN_POWER": 1.6,
+    "ALIGN_GO": 12,
+    "ALIGN_GE": 1.2,
+    "ALIGN_TEMP": 1.0
+  },
+  "p2-t0.7-e0.4": {
+    "ALIGN_POWER": 2,
+    "ALIGN_GO": 12,
+    "ALIGN_GE": 0.4,
+    "ALIGN_TEMP": 0.7
+  },
+  "p2-t0.7-e0.8": {
+    "ALIGN_POWER": 2,
+    "ALIGN_GO": 12,
+    "ALIGN_GE": 0.8,
+    "ALIGN_TEMP": 0.7
+  },
+  "p2-t0.7-e1.2": {
+    "ALIGN_POWER": 2,
+    "ALIGN_GO": 12,
+    "ALIGN_GE": 1.2,
+    "ALIGN_TEMP": 0.7
+  },
+  "p2-t1.0-e0.4": {
+    "ALIGN_POWER": 2,
+    "ALIGN_GO": 12,
+    "ALIGN_GE": 0.4,
+    "ALIGN_TEMP": 1.0
+  },
+  "p2-t1.0-e0.8": {
+    "ALIGN_POWER": 2,
+    "ALIGN_GO": 12,
+    "ALIGN_GE": 0.8,
+    "ALIGN_TEMP": 1.0
+  },
+  "p2-t1.0-e1.2": {
+    "ALIGN_POWER": 2,
+    "ALIGN_GO": 12,
+    "ALIGN_GE": 1.2,
+    "ALIGN_TEMP": 1.0
+  },
+  "p2.4-t0.7-e0.4": {
+    "ALIGN_POWER": 2.4,
+    "ALIGN_GO": 12,
+    "ALIGN_GE": 0.4,
+    "ALIGN_TEMP": 0.7
+  },
+  "p2.4-t0.7-e0.8": {
+    "ALIGN_POWER": 2.4,
+    "ALIGN_GO": 12,
+    "ALIGN_GE": 0.8,
+    "ALIGN_TEMP": 0.7
+  },
+  "p2.4-t0.7-e1.2": {
+    "ALIGN_POWER": 2.4,
+    "ALIGN_GO": 12,
+    "ALIGN_GE": 1.2,
+    "ALIGN_TEMP": 0.7
+  },
+  "p2.4-t1.0-e0.4": {
+    "ALIGN_POWER": 2.4,
+    "ALIGN_GO": 12,
+    "ALIGN_GE": 0.4,
+    "ALIGN_TEMP": 1.0
+  },
+  "p2.4-t1.0-e0.8": {
+    "ALIGN_POWER": 2.4,
+    "ALIGN_GO": 12,
+    "ALIGN_GE": 0.8,
+    "ALIGN_TEMP": 1.0
+  },
+  "p2.4-t1.0-e1.2": {
+    "ALIGN_POWER": 2.4,
+    "ALIGN_GO": 12,
+    "ALIGN_GE": 1.2,
+    "ALIGN_TEMP": 1.0
+  },
+  "p1.6-g10-lg20": {
+    "ALIGN_POWER": 1.6,
+    "ALIGN_GO": 10,
+    "ALIGN_GE": 1.2,
+    "ALIGN_LGO": 20,
+    "ALIGN_LGE": 0.1
+  },
+  "p1.6-g10-lg26": {
+    "ALIGN_POWER": 1.6,
+    "ALIGN_GO": 10,
+    "ALIGN_GE": 1.2,
+    "ALIGN_LGO": 26,
+    "ALIGN_LGE": 0.1
+  },
+  "p1.6-g12-lg20": {
+    "ALIGN_POWER": 1.6,
+    "ALIGN_GO": 12,
+    "ALIGN_GE": 1.2,
+    "ALIGN_LGO": 20,
+    "ALIGN_LGE": 0.1
+  },
+  "p1.6-g12-lg26": {
+    "ALIGN_POWER": 1.6,
+    "ALIGN_GO": 12,
+    "ALIGN_GE": 1.2,
+    "ALIGN_LGO": 26,
+    "ALIGN_LGE": 0.1
+  },
+  "p1.6-g14-lg20": {
+    "ALIGN_POWER": 1.6,
+    "ALIGN_GO": 14,
+    "ALIGN_GE": 1.2,
+    "ALIGN_LGO": 20,
+    "ALIGN_LGE": 0.1
+  },
+  "p1.6-g14-lg26": {
+    "ALIGN_POWER": 1.6,
+    "ALIGN_GO": 14,
+    "ALIGN_GE": 1.2,
+    "ALIGN_LGO": 26,
+    "ALIGN_LGE": 0.1
+  },
+  "p2-g10-lg20": {
+    "ALIGN_POWER": 2,
+    "ALIGN_GO": 10,
+    "ALIGN_GE": 1.2,
+    "ALIGN_LGO": 20,
+    "ALIGN_LGE": 0.1
+  },
+  "p2-g10-lg26": {
+    "ALIGN_POWER": 2,
+    "ALIGN_GO": 10,
+    "ALIGN_GE": 1.2,
+    "ALIGN_LGO": 26,
+    "ALIGN_LGE": 0.1
+  },
+  "p2-g12-lg20": {
+    "ALIGN_POWER": 2,
+    "ALIGN_GO": 12,
+    "ALIGN_GE": 1.2,
+    "ALIGN_LGO": 20,
+    "ALIGN_LGE": 0.1
+  },
+  "p2-g12-lg26": {
+    "ALIGN_POWER": 2,
+    "ALIGN_GO": 12,
+    "ALIGN_GE": 1.2,
+    "ALIGN_LGO": 26,
+    "ALIGN_LGE": 0.1
+  },
+  "p2-g14-lg20": {
+    "ALIGN_POWER": 2,
+    "ALIGN_GO": 14,
+    "ALIGN_GE": 1.2,
+    "ALIGN_LGO": 20,
+    "ALIGN_LGE": 0.1
+  },
+  "p2-g14-lg26": {
+    "ALIGN_POWER": 2,
+    "ALIGN_GO": 14,
+    "ALIGN_GE": 1.2,
+    "ALIGN_LGO": 26,
+    "ALIGN_LGE": 0.1
+  }
+}

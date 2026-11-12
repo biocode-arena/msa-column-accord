@@ -1,0 +1,928 @@
+{
+  "schema_version": "toolrepo-flow/1",
+  "tool": "Column Accord",
+  "category": "msa",
+  "source": {
+    "files": [
+      "align.cpp",
+      "boundary.py",
+      "build.sh",
+      "check.cpp",
+      "devtest.py",
+      "experiment.py",
+      "matrices.h",
+      "preflight.py",
+      "run.sh",
+      "stress.py",
+      "sweep1.json",
+      "sweep10.json",
+      "sweep11.json",
+      "sweep12.json",
+      "sweep13.json",
+      "sweep14.json",
+      "sweep2.json",
+      "sweep3.json",
+      "sweep4.json",
+      "sweep5.json",
+      "sweep6.json",
+      "sweep7.json",
+      "sweep8.json",
+      "sweep9.json"
+    ]
+  },
+  "author": {
+    "model": "gpt-6-astra",
+    "date": "2026-11-11"
+  },
+  "inputs": [
+    {
+      "id": "sequences",
+      "label": "Sequences",
+      "format": "FASTA",
+      "read": true
+    }
+  ],
+  "outputs": [
+    {
+      "id": "alignment",
+      "label": "Alignment",
+      "format": "aligned FASTA"
+    }
+  ],
+  "stages": [
+    {
+      "id": "read",
+      "title": "Read and encode sequences",
+      "detail": "Read FASTA headers and residues; strip gap marks and whitespace, uppercase residues, and encode amino acids.",
+      "methods": [],
+      "condition": null,
+      "drops": "whitespace and -~.+#",
+      "reads": [
+        "sequences"
+      ],
+      "evidence": [
+        {
+          "file": "align.cpp",
+          "lines": [
+            925,
+            925
+          ],
+          "snippet": "seqs=read_fasta(argv[1]);N=seqs.size();"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            237,
+            237
+          ],
+          "snippet": "for(unsigned char c:line)if(!isspace(c)&&string(\"-~.+#\").find(c)==string::npos){"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            242,
+            242
+          ],
+          "snippet": "s.back().code.push_back(q==string::npos?20:(int)q);"
+        }
+      ]
+    },
+    {
+      "id": "schedule",
+      "title": "Choose sequence pairs",
+      "detail": "Schedule all pairs; above 8e9 × threads/8 cells with N>8, select pairs by reduced-alphabet 4-mer overlap.",
+      "methods": [],
+      "condition": null,
+      "drops": null,
+      "reads": [],
+      "evidence": [
+        {
+          "file": "align.cpp",
+          "lines": [
+            284,
+            284
+          ],
+          "snippet": "totalcells+=cells;maxcells=max(maxcells,cells);jobs.push_back({a,b});"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            289,
+            289
+          ],
+          "snippet": "if(totalcells>opt.pairbudget*max(1,threads)/8.0&&N>8){"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            295,
+            295
+          ],
+          "snippet": "for(int code:seqs[a].code){word=(word%216)*6+groups[code];if(++count>=4)++words[a][word];}"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            304,
+            304
+          ],
+          "snippet": "int anchors=min(12,max(2,(int)(opt.pairbudget*max(1,threads)/8.0/max(1.0,average*average*N*2))));"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            324,
+            324
+          ],
+          "snippet": "for(int k=0;k<min(neighbors,(int)order.size());k++)add(a,order[k].second);"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            327,
+            327
+          ],
+          "snippet": "for(int a=0;a<N;a++)for(int b=a+1;b<N;b++)if(selected[a*N+b])jobs.push_back({a,b});"
+        }
+      ]
+    },
+    {
+      "id": "anchors",
+      "title": "Anchor long sequence pairs",
+      "detail": "Chain supported exact 5-mers ≥32 residues apart; limit blocks to 100M cells and set anchor P=0.95.",
+      "methods": [
+        "alignment_algorithm/restricted_dynamic_programming/segment_anchored_dp"
+      ],
+      "condition": "If grid >100M",
+      "drops": null,
+      "reads": [],
+      "evidence": [
+        {
+          "file": "align.cpp",
+          "lines": [
+            549,
+            549
+          ],
+          "snippet": "if((double)(seqs[a].seq.size()+1)*(seqs[b].seq.size()+1)>DENSE_CELLS){"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            501,
+            501
+          ],
+          "snippet": "for(int k=0;k<5;k++)v=v*21+s[i+k];return v;"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            530,
+            530
+          ],
+          "snippet": "for(auto p:chain)if(p.first-anchors.back().first>=32&&p.second-anchors.back().second>=32)anchors.push_back(p);"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            536,
+            536
+          ],
+          "snippet": "if((double)(bi-ai)*(bj-aj)<=DENSE_CELLS){"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            540,
+            540
+          ],
+          "snippet": "if(bi<=n&&bj<=m)rows[bi].push_back({bj,.95f});"
+        }
+      ]
+    },
+    {
+      "id": "posteriors",
+      "title": "Compute match posteriors",
+      "detail": "Forward–backward with affine gaps and cheaper ends; average up to 3 models (1 per block); cutoff 0.005.",
+      "methods": [
+        "residue_scoring/probabilistic_scores/pairwise_posterior_probability",
+        "gap_model/gap_costs/affine_gap_penalty",
+        "gap_model/gap_costs/terminal_gap_discount"
+      ],
+      "condition": "If N>1",
+      "drops": null,
+      "reads": [],
+      "evidence": [
+        {
+          "file": "align.cpp",
+          "lines": [
+            555,
+            555
+          ],
+          "snippet": "parts.push_back(model.lgo>0?pair_posterior_model<true>(a,b,model):pair_posterior_model<false>(a,b,model));"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            447,
+            447
+          ],
+          "snippet": "float logp=fm[(size_t)i*w+j]+bm[j]-total;"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            562,
+            562
+          ],
+          "snippet": "row[part.e[z].j]+=part.e[z].p/parts.size();"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            563,
+            563
+          ],
+          "snippet": "for(int j=1;j<=result.m;j++)if(row[j]>=opt.cutoff)result.e.push_back({j,row[j]});"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            533,
+            533
+          ],
+          "snippet": "Model model=models.front();"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            400,
+            400
+          ],
+          "snippet": "for(int j=1;j<=m;j++) py[j]=-to-(j-1)*te;"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            412,
+            412
+          ],
+          "snippet": "cx[j]=ladd(fm[prev+j]-ogx,px[j]-egx);"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            61,
+            61
+          ],
+          "snippet": "float gapopen=envf(\"ALIGN_GO\",11.0f), gapextend=envf(\"ALIGN_GE\",0.8f);"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            62,
+            62
+          ],
+          "snippet": "float termopen=envf(\"ALIGN_TO\",2.0f), termextend=envf(\"ALIGN_TE\",0.1f);"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            154,
+            154
+          ],
+          "snippet": "if(opt.ensemble==5||opt.ensemble==7){second.lgo=22;second.lge=.08f;}"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            287,
+            287
+          ],
+          "snippet": "models.resize(1);models[0].lgo=26;models[0].lge=.08f;"
+        }
+      ]
+    },
+    {
+      "id": "similarity",
+      "title": "Score sequence similarity",
+      "detail": "Maximize posterior mass along an increasing residue-pair chain; divide by the shorter sequence length.",
+      "methods": [
+        "pairwise_distance/alignment_based/pairwise_alignment_score"
+      ],
+      "condition": "If N>1",
+      "drops": null,
+      "reads": [],
+      "evidence": [
+        {
+          "file": "align.cpp",
+          "lines": [
+            477,
+            477
+          ],
+          "snippet": "v+=r.e[z].p;updates.push_back({j,v});best=max(best,v);"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            488,
+            488
+          ],
+          "snippet": "np[j]=max(max(np[j-1],dp[j]),dp[j-1]+p);"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            492,
+            492
+          ],
+          "snippet": "return dp[m]/max(1,min(n,m));"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            567,
+            567
+          ],
+          "snippet": "similarity[a][b]=similarity[b][a]=posterior_similarity(result);"
+        }
+      ]
+    },
+    {
+      "id": "weights",
+      "title": "Weight sequences by branches",
+      "detail": "Share branch increments among leaves; take square roots and normalize weights to sum to N sequences.",
+      "methods": [
+        "sequence_weighting/tree_derived_weights/tree_branch_weights"
+      ],
+      "condition": "If N>2",
+      "drops": null,
+      "reads": [],
+      "evidence": [
+        {
+          "file": "align.cpp",
+          "lines": [
+            204,
+            204
+          ],
+          "snippet": "if(opt.weightpower==0||N<3)return;"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            212,
+            212
+          ],
+          "snippet": "float h=max(heights[a],max(heights[b],(1-best)*.5f));"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            213,
+            213
+          ],
+          "snippet": "for(int i:members[a])seqweight[i]+=(h-heights[a])/members[a].size();"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            220,
+            220
+          ],
+          "snippet": "for(float &v:seqweight){v=pow(max(v,0.0001f),opt.weightpower);sum+=v;}"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            221,
+            221
+          ],
+          "snippet": "for(float &v:seqweight)v=v*N/sum;"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            68,
+            68
+          ],
+          "snippet": "float weightpower=envf(\"ALIGN_WEIGHT\",0.5f);"
+        }
+      ]
+    },
+    {
+      "id": "consistency",
+      "title": "Propagate match support",
+      "detail": "Up to 2 weighted matrix-product passes via 32 intermediates; refresh similarities if pairs were sampled.",
+      "methods": [
+        "residue_scoring/consistency_scores/consistency_transformation"
+      ],
+      "condition": "If budgets allow",
+      "drops": null,
+      "reads": [],
+      "evidence": [
+        {
+          "file": "align.cpp",
+          "lines": [
+            963,
+            963
+          ],
+          "snippet": "for(int it=0;it<opt.consistency&&elapsed_seconds()<runtime_budget*.8;it++)if(!relax_posteriors())break;"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            604,
+            604
+          ],
+          "snippet": "if((int)candidates.size()>opt.intermediates)candidates.resize(opt.intermediates);"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            606,
+            606
+          ],
+          "snippet": "for(auto &c:candidates){c.first=seqweight[c.second]*pow(max(c.first,0.01f),opt.consweight);norm+=c.first;}"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            624,
+            624
+          ],
+          "snippet": "int j=kb.e[u].j;float value=v.p*kb.e[u].p;"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            626,
+            626
+          ],
+          "snippet": "add(j,weight*value);"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            657,
+            657
+          ],
+          "snippet": "posterior.swap(next);"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            964,
+            964
+          ],
+          "snippet": "if(reduced_pairs||opt.rebuildtree){"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            966,
+            966
+          ],
+          "snippet": "similarity[a][b]=similarity[b][a]=posterior_similarity(posterior[a*N+b]);"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            281,
+            281
+          ],
+          "snippet": "if((4.0+8.0*rowlimit)*N*totalres>4.5e9)opt.consistency=0;"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            89,
+            89
+          ],
+          "snippet": "int consistency=envi(\"ALIGN_CONS\",2), refinement=envi(\"ALIGN_REFINE\",60);"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            90,
+            90
+          ],
+          "snippet": "int intermediates=envi(\"ALIGN_INTER\",32);"
+        }
+      ]
+    },
+    {
+      "id": "guide",
+      "title": "Merge along the guide tree",
+      "detail": "UPGMA: merge the most similar profiles; update similarities by cluster size, starting from singletons.",
+      "methods": [
+        "guide_tree/agglomerative_clustering/upgma",
+        "assembly_strategy/guide_tree_guided/progressive_profile_merging"
+      ],
+      "condition": "If N>1",
+      "drops": null,
+      "reads": [],
+      "evidence": [
+        {
+          "file": "align.cpp",
+          "lines": [
+            836,
+            836
+          ],
+          "snippet": "for(int i=0;i<N;i++)cluster[i]=singleton(i);"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            840,
+            840
+          ],
+          "snippet": "if(dist[i][j]>best){best=dist[i][j];a=i;b=j;}"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            843,
+            843
+          ],
+          "snippet": "dist[a][k]=dist[k][a]=(na*dist[a][k]+nb*dist[b][k])/(na+nb);"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            846,
+            846
+          ],
+          "snippet": "cluster[a]=align_profiles(cluster[a],cluster[b]);live[b]=false;cluster[b]=Profile();"
+        }
+      ]
+    },
+    {
+      "id": "dense",
+      "title": "Align profiles by global DP",
+      "detail": "Use weighted P^0.75; free ends; gap open 0.05 × sum(wA) × sum(wB), where w are sequence weights; extension 0.",
+      "methods": [
+        "alignment_algorithm/dynamic_programming/global_dp"
+      ],
+      "condition": "If grid ≤25M",
+      "drops": null,
+      "reads": [],
+      "evidence": [
+        {
+          "file": "align.cpp",
+          "lines": [
+            752,
+            752
+          ],
+          "snippet": "if(opt.sparseprofile||(size_t)n*m>25000000)return sparse_align_profiles(a,b);"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            968,
+            968
+          ],
+          "snippet": "for(auto &p:posterior)for(auto &e:p.e)e.p=pow(e.p,opt.posteriorpower);"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            772,
+            772
+          ],
+          "snippet": "float weight=seqweight[sa]*seqweight[sb];"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            777,
+            777
+          ],
+          "snippet": "score[base+bmap[p.e[z].j]]+=weight*p.e[z].p;"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            798,
+            798
+          ],
+          "snippet": "float opening=opt.profilegap*wa*wb;"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            807,
+            807
+          ],
+          "snippet": "float vopen=prev[j]-(j==m?0:vcost),hopen=curr[j-1]-(i==n?0:hcost);"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            808,
+            808
+          ],
+          "snippet": "float vextend=gap[j]-(j==m?0:opt.profileextend*occa[i]*wb);"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            811,
+            811
+          ],
+          "snippet": "gap[j]=max(vextend,vopen);horizontal=max(hextend,hopen);"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            829,
+            829
+          ],
+          "snippet": "return merge_path(a,b,path);"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            70,
+            70
+          ],
+          "snippet": "float profilegap=envf(\"ALIGN_PGO\",0.05f);"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            71,
+            71
+          ],
+          "snippet": "float profileextend=envf(\"ALIGN_PGE\",0.0f);"
+        }
+      ]
+    },
+    {
+      "id": "sparse",
+      "title": "Chain supported columns",
+      "detail": "Chain weighted P^0.75 column matches; penalize new diagonals; fill unmatched spans with residues and gaps.",
+      "methods": [],
+      "condition": "If grid >25M",
+      "drops": null,
+      "reads": [],
+      "evidence": [
+        {
+          "file": "align.cpp",
+          "lines": [
+            752,
+            752
+          ],
+          "snippet": "if(opt.sparseprofile||(size_t)n*m>25000000)return sparse_align_profiles(a,b);"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            713,
+            713
+          ],
+          "snippet": "acc[j]+=weight*p.e[z].p;"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            719,
+            719
+          ],
+          "snippet": "int prev=query(j-1),same=diagonal[i-j+m];"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            720,
+            720
+          ],
+          "snippet": "float value=nodes[prev].value-opening;"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            721,
+            721
+          ],
+          "snippet": "if(nodes[same].value>=value){prev=same;value=nodes[same].value;}"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            739,
+            739
+          ],
+          "snippet": "path.insert(path.end(),da-common,1);path.insert(path.end(),db-common,2);path.insert(path.end(),common,0);"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            745,
+            745
+          ],
+          "snippet": "int common=min(n-i,m-j);path.insert(path.end(),common,0);"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            746,
+            746
+          ],
+          "snippet": "path.insert(path.end(),n-i-common,1);path.insert(path.end(),m-j-common,2);"
+        }
+      ]
+    },
+    {
+      "id": "refine",
+      "title": "Realign sequence splits",
+      "detail": "Try tree, single-sequence, then seeded random splits; remove all-gap columns and realign the two halves.",
+      "methods": [],
+      "condition": "If N>2",
+      "drops": null,
+      "reads": [],
+      "evidence": [
+        {
+          "file": "align.cpp",
+          "lines": [
+            971,
+            971
+          ],
+          "snippet": "if(N>2)result=refine(move(result));"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            865,
+            865
+          ],
+          "snippet": "mt19937 rng(19680701);"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            870,
+            870
+          ],
+          "snippet": "if(step<(int)tree_splits.size())for(int a:tree_splits[step])select[a]=true;"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            871,
+            871
+          ],
+          "snippet": "else if(step< (int)tree_splits.size()+N) select[step-tree_splits.size()]=true;"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            872,
+            872
+          ],
+          "snippet": "else for(int i=0;i<N;i++)select[i]=(rng()&1);"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            858,
+            858
+          ],
+          "snippet": "if(occupied){for(auto &r:out.rows)r[target]=r[i];++target;}"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            875,
+            875
+          ],
+          "snippet": "Profile a=subset(p,select,true),b=subset(p,select,false);"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            876,
+            876
+          ],
+          "snippet": "p=align_profiles(a,b);"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            868,
+            868
+          ],
+          "snippet": "if(elapsed_seconds()>runtime_budget)break;"
+        }
+      ]
+    },
+    {
+      "id": "write",
+      "title": "Write the aligned sequences",
+      "detail": "Write aligned FASTA in input order, with 80 columns per line; check residue order and sequence lengths.",
+      "methods": [],
+      "condition": null,
+      "drops": null,
+      "reads": [],
+      "evidence": [
+        {
+          "file": "align.cpp",
+          "lines": [
+            972,
+            972
+          ],
+          "snippet": "write_alignment(result,argv[2]);"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            885,
+            885
+          ],
+          "snippet": "for(int a=0;a<N;a++){"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            889,
+            889
+          ],
+          "snippet": "f<<'>'<<seqs[a].name<<'\\n';"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            892,
+            892
+          ],
+          "snippet": "if(v){if(v!=++pos)throw runtime_error(\"internal error: residue order\");f<<seqs[a].seq[v-1];}"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            894,
+            894
+          ],
+          "snippet": "if((i+1)%80==0)f<<'\\n';"
+        },
+        {
+          "file": "align.cpp",
+          "lines": [
+            897,
+            897
+          ],
+          "snippet": "if(pos!=(int)seqs[a].seq.size())throw runtime_error(\"internal error: sequence length\");"
+        }
+      ]
+    }
+  ],
+  "rows": [
+    [
+      "read"
+    ],
+    [
+      "schedule"
+    ],
+    [
+      "anchors"
+    ],
+    [
+      "posteriors"
+    ],
+    [
+      "similarity"
+    ],
+    [
+      "weights"
+    ],
+    [
+      "consistency"
+    ],
+    [
+      "guide"
+    ],
+    [
+      "dense"
+    ],
+    [
+      "sparse"
+    ],
+    [
+      "refine"
+    ],
+    [
+      "write"
+    ]
+  ],
+  "loops": [
+    {
+      "first_row": 7,
+      "last_row": 9,
+      "label": "Repeat until one profile remains"
+    },
+    {
+      "first_row": 10,
+      "last_row": 10,
+      "label": "Up to 60 splits, within time budget"
+    }
+  ],
+  "bypass": []
+}

@@ -1,0 +1,111 @@
+{
+  "base": {},
+  "style0-pg0.025": {
+    "ALIGN_GAP_STYLE": 0,
+    "ALIGN_PGO": 0.025
+  },
+  "style0-pg0.05": {
+    "ALIGN_GAP_STYLE": 0,
+    "ALIGN_PGO": 0.05
+  },
+  "style0-pg0.1": {
+    "ALIGN_GAP_STYLE": 0,
+    "ALIGN_PGO": 0.1
+  },
+  "style0-pg0.2": {
+    "ALIGN_GAP_STYLE": 0,
+    "ALIGN_PGO": 0.2
+  },
+  "style1-pg0.025": {
+    "ALIGN_GAP_STYLE": 1,
+    "ALIGN_PGO": 0.025
+  },
+  "style1-pg0.05": {
+    "ALIGN_GAP_STYLE": 1,
+    "ALIGN_PGO": 0.05
+  },
+  "style1-pg0.1": {
+    "ALIGN_GAP_STYLE": 1,
+    "ALIGN_PGO": 0.1
+  },
+  "style1-pg0.2": {
+    "ALIGN_GAP_STYLE": 1,
+    "ALIGN_PGO": 0.2
+  },
+  "w0-pm0.02": {
+    "ALIGN_WEIGHT": 0,
+    "ALIGN_PMIX": 0.02
+  },
+  "w0-pm0.05": {
+    "ALIGN_WEIGHT": 0,
+    "ALIGN_PMIX": 0.05
+  },
+  "w0-pm0.1": {
+    "ALIGN_WEIGHT": 0,
+    "ALIGN_PMIX": 0.1
+  },
+  "w0.5-pm0.02": {
+    "ALIGN_WEIGHT": 0.5,
+    "ALIGN_PMIX": 0.02
+  },
+  "w0.5-pm0.05": {
+    "ALIGN_WEIGHT": 0.5,
+    "ALIGN_PMIX": 0.05
+  },
+  "w0.5-pm0.1": {
+    "ALIGN_WEIGHT": 0.5,
+    "ALIGN_PMIX": 0.1
+  },
+  "w1-pm0.02": {
+    "ALIGN_WEIGHT": 1,
+    "ALIGN_PMIX": 0.02
+  },
+  "w1-pm0.05": {
+    "ALIGN_WEIGHT": 1,
+    "ALIGN_PMIX": 0.05
+  },
+  "w1-pm0.1": {
+    "ALIGN_WEIGHT": 1,
+    "ALIGN_PMIX": 0.1
+  },
+  "ro0-sort0-tree0": {
+    "ALIGN_REFINE_ORDER": 0,
+    "ALIGN_SORT": 0,
+    "ALIGN_REBUILD_TREE": 0
+  },
+  "ro0-sort0-tree1": {
+    "ALIGN_REFINE_ORDER": 0,
+    "ALIGN_SORT": 0,
+    "ALIGN_REBUILD_TREE": 1
+  },
+  "ro0-sort1-tree0": {
+    "ALIGN_REFINE_ORDER": 0,
+    "ALIGN_SORT": 1,
+    "ALIGN_REBUILD_TREE": 0
+  },
+  "ro0-sort1-tree1": {
+    "ALIGN_REFINE_ORDER": 0,
+    "ALIGN_SORT": 1,
+    "ALIGN_REBUILD_TREE": 1
+  },
+  "ro1-sort0-tree0": {
+    "ALIGN_REFINE_ORDER": 1,
+    "ALIGN_SORT": 0,
+    "ALIGN_REBUILD_TREE": 0
+  },
+  "ro1-sort0-tree1": {
+    "ALIGN_REFINE_ORDER": 1,
+    "ALIGN_SORT": 0,
+    "ALIGN_REBUILD_TREE": 1
+  },
+  "ro1-sort1-tree0": {
+    "ALIGN_REFINE_ORDER": 1,
+    "ALIGN_SORT": 1,
+    "ALIGN_REBUILD_TREE": 0
+  },
+  "ro1-sort1-tree1": {
+    "ALIGN_REFINE_ORDER": 1,
+    "ALIGN_SORT": 1,
+    "ALIGN_REBUILD_TREE": 1
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "ss0-conf4": {
+    "ALIGN_SS": 0,
+    "ALIGN_SSC": 4
+  },
+  "ss0-conf8": {
+    "ALIGN_SS": 0,
+    "ALIGN_SSC": 8
+  },
+  "ss0.25-conf4": {
+    "ALIGN_SS": 0.25,
+    "ALIGN_SSC": 4
+  },
+  "ss0.25-conf8": {
+    "ALIGN_SS": 0.25,
+    "ALIGN_SSC": 8
+  },
+  "ss0.5-conf4": {
+    "ALIGN_SS": 0.5,
+    "ALIGN_SSC": 4
+  },
+  "ss0.5-conf8": {
+    "ALIGN_SS": 0.5,
+    "ALIGN_SSC": 8
+  },
+  "ss1-conf4": {
+    "ALIGN_SS": 1,
+    "ALIGN_SSC": 4
+  },
+  "ss1-conf8": {
+    "ALIGN_SS": 1,
+    "ALIGN_SSC": 8
+  },
+  "ss2-conf4": {
+    "ALIGN_SS": 2,
+    "ALIGN_SSC": 4
+  },
+  "ss2-conf8": {
+    "ALIGN_SS": 2,
+    "ALIGN_SSC": 8
+  }
+}

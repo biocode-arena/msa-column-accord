@@ -1,0 +1,26 @@
+{
+  "flow_has_accent_key": false,
+  "flow_stage_count": 12,
+  "flow_stage_titles": [
+    "Read and encode sequences",
+    "Choose sequence pairs",
+    "Anchor long sequence pairs",
+    "Compute match posteriors",
+    "Score sequence similarity",
+    "Weight sequences by branches",
+    "Propagate match support",
+    "Merge along the guide tree",
+    "Align profiles by global DP",
+    "Chain supported columns",
+    "Realign sequence splits",
+    "Write the aligned sequences"
+  ],
+  "tool": "Column Accord",
+  "category": "msa",
+  "ontology_task": "msa",
+  "feed_date": "2026-11-11",
+  "ontology_row_count": 32,
+  "tool_method_count": 10,
+  "ontology_outside_count": 0,
+  "ontology_alt": "Column Accord ranks 3 of 26 in msa (Combined 54.2, SOTA baseline 51.4). It uses 10 ontology methods; 0 are outside the reference library."
+}

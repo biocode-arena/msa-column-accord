@@ -1,0 +1,74 @@
+{
+  "w0-cw0": {
+    "ALIGN_WEIGHT": 0,
+    "ALIGN_CWEIGHT": 0
+  },
+  "w0-cw0.5": {
+    "ALIGN_WEIGHT": 0,
+    "ALIGN_CWEIGHT": 0.5
+  },
+  "w0-cw1": {
+    "ALIGN_WEIGHT": 0,
+    "ALIGN_CWEIGHT": 1
+  },
+  "w0-cw2": {
+    "ALIGN_WEIGHT": 0,
+    "ALIGN_CWEIGHT": 2
+  },
+  "w0.5-cw0": {
+    "ALIGN_WEIGHT": 0.5,
+    "ALIGN_CWEIGHT": 0
+  },
+  "w0.5-cw0.5": {
+    "ALIGN_WEIGHT": 0.5,
+    "ALIGN_CWEIGHT": 0.5
+  },
+  "w0.5-cw1": {
+    "ALIGN_WEIGHT": 0.5,
+    "ALIGN_CWEIGHT": 1
+  },
+  "w0.5-cw2": {
+    "ALIGN_WEIGHT": 0.5,
+    "ALIGN_CWEIGHT": 2
+  },
+  "w1.0-cw0": {
+    "ALIGN_WEIGHT": 1.0,
+    "ALIGN_CWEIGHT": 0
+  },
+  "w1.0-cw0.5": {
+    "ALIGN_WEIGHT": 1.0,
+    "ALIGN_CWEIGHT": 0.5
+  },
+  "w1.0-cw1": {
+    "ALIGN_WEIGHT": 1.0,
+    "ALIGN_CWEIGHT": 1
+  },
+  "w1.0-cw2": {
+    "ALIGN_WEIGHT": 1.0,
+    "ALIGN_CWEIGHT": 2
+  },
+  "t0.8-g10": {
+    "ALIGN_TEMP": 0.8,
+    "ALIGN_GO": 10
+  },
+  "t0.8-g12": {
+    "ALIGN_TEMP": 0.8,
+    "ALIGN_GO": 12
+  },
+  "t0.8-g14": {
+    "ALIGN_TEMP": 0.8,
+    "ALIGN_GO": 14
+  },
+  "t1.2-g10": {
+    "ALIGN_TEMP": 1.2,
+    "ALIGN_GO": 10
+  },
+  "t1.2-g12": {
+    "ALIGN_TEMP": 1.2,
+    "ALIGN_GO": 12
+  },
+  "t1.2-g14": {
+    "ALIGN_TEMP": 1.2,
+    "ALIGN_GO": 14
+  }
+}
