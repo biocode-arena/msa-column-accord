@@ -44,7 +44,7 @@
 <text x="28" y="357.96" font-size="11" fill="#56657a" font-weight="600">Alignment algorithm · If grid &gt;100M</text>
 <text x="28" y="380.04" font-size="14" fill="#202c3a" font-weight="600">Anchor long sequence pairs</text>
 <text x="28" y="400.32" font-size="12" fill="#56657a">Chain supported exact 5-mers ≥32 residues apart; limit blocks to</text>
-<text x="28" y="415.32" font-size="12" fill="#56657a">100M cells and set anchor P=0.95.</text>
+<text x="28" y="415.32" font-size="12" fill="#56657a">100M cells; set anchor probability P=0.95.</text>
 </g>
 <g data-stage="posteriors">
 <rect x="16" y="451" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
@@ -111,7 +111,7 @@
 <g data-input="sequences">
 <rect x="16" y="64" width="448" height="48" fill="#edf2f3" rx="6"/>
 <text x="240" y="84.68" font-size="13" fill="#202c3a" font-weight="600" text-anchor="middle">Sequences</text>
-<text x="240" y="101.96" font-size="11" fill="#56657a" text-anchor="middle">FASTA</text>
+<text x="240" y="101.96" font-size="11" fill="#56657a" text-anchor="middle">FASTA; N sequences</text>
 </g>
 <g>
 <rect x="16" y="1511" width="448" height="48" fill="none" rx="6" stroke="#202c3a" stroke-width="1.5"/>

@@ -22,9 +22,10 @@ Rank 3 of 26 in the msa Software Ranking, feed of 2026-11-11.
 
 *Figure 1. How Column Accord works. Steps of the default run in the benchmark, summarised by an LLM from the benchmarked source, each anchored to code lines. Tags name the ontology slot.*
 
-Computes affine-gap alignment posteriors from an ensemble based on BLOSUM62, BLOSUM45, and Gonnet scores, with reduced computation for large inputs.
-Sparse consistency combines direct pair evidence with evidence through other sequences before progressive profile alignment on an average-linkage guide.
-Refinement runs up to 60 split-and-realign steps within the runtime budget, taking guide-tree splits first, then single-sequence splits, then seeded random partitions when steps remain.
+- Compute affine-gap posteriors from BLOSUM62, BLOSUM45 and Gonnet scores, with reduced computation for large inputs
+- Combine direct pair evidence with evidence through other sequences using sparse consistency
+- Align profiles progressively on an average-linkage guide tree
+- Refine up to 60 times within the runtime budget via tree splits, single-sequence splits, then seeded random partitions
 
 ## Design compared with established tools
 

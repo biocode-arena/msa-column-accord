@@ -38,7 +38,7 @@
     {
       "id": "sequences",
       "label": "Sequences",
-      "format": "FASTA",
+      "format": "FASTA; N sequences",
       "read": true
     }
   ],
@@ -149,7 +149,7 @@
     {
       "id": "anchors",
       "title": "Anchor long sequence pairs",
-      "detail": "Chain supported exact 5-mers ≥32 residues apart; limit blocks to 100M cells and set anchor P=0.95.",
+      "detail": "Chain supported exact 5-mers ≥32 residues apart; limit blocks to 100M cells; set anchor probability P=0.95.",
       "methods": [
         "alignment_algorithm/restricted_dynamic_programming/segment_anchored_dp"
       ],
